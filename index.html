@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Øygarden Digital – digital administrasjon og informasjonsoversikt."
+    >
+
+    <meta name="theme-color" content="#244b70">
+
+    <title>ØYGARDEN DIGITAL</title>
+</head>
+
+<body>
+
+    <!-- ========================================
+         TOPPTEKST
+    ========================================= -->
+
+    <header class="site-header">
+
+        <h1>ØYGARDEN DIGITAL</h1>
+
+        <p>Digital administrasjon og informasjonsoversikt</p>
+
+        <span>Demoprosjekt</span>
+
+    </header>
+
+    <!-- Navigasjon -->
+
+    <nav class="main-navigation" aria-label="Hovedmeny">
+
+        <a href="#system-section">Systemstatus</a>
+
+        <a href="#statistics-section">Oversikt</a>
+
+        <a href="#users-section">Brukere</a>
+
+    </nav>
+
+    <!-- ========================================
+         HOVEDINNHOLD
+    ========================================= -->
+
+    <main class="container">
+
+        <!-- Velkomstmelding -->
+
+        <section class="welcome-section">
+
+            <h2>Velkommen til Øygarden Digital</h2>
+
+            <p>
+                Her finner du en samlet oversikt over brukere,
+                innlegg, oppgaver og lagrede favoritter.
+            </p>
+
+        </section>
+
+        <!-- ========================================
+             SYSTEMSTATUS
+        ========================================= -->
+
+        <section class="status-section" id="system-section">
+
+            <h2>Systemstatus</h2>
+
+            <p id="api-status" role="status">
+                Kobler til API...
+            </p>
+
+            <!-- Teknisk informasjon -->
+
+            <div class="system-details">
+
+                <div>
+                    <span>Datakilde</span>
+                    <strong>JSONPlaceholder</strong>
+                </div>
+
+                <div>
+                    <span>HTTP-klient</span>
+                    <strong>Axios</strong>
+                </div>
+
+                <div>
+                    <span>Systemtype</span>
+                    <strong>Demoprosjekt</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             ADMINISTRATIV STATISTIKK
+        ========================================= -->
+
+        <section
+            class="statistics-section"
+            id="statistics-section"
+        >
+
+            <h2>Administrativ oversikt</h2>
+
+            <div class="statistics-grid">
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">👥</span>
+
+                    <h3>Brukere</h3>
+
+                    <strong id="stat-users">–</strong>
+
+                    <p>Registrerte brukere</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">📄</span>
+
+                    <h3>Innlegg</h3>
+
+                    <strong id="stat-posts">–</strong>
+
+                    <p>Publiserte innlegg</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">📋</span>
+
+                    <h3>Oppgaver</h3>
+
+                    <strong id="stat-todos">–</strong>
+
+                    <p>Registrerte oppgaver</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">⭐</span>
+
+                    <h3>Favoritter</h3>
+
+                    <strong id="stat-favorites">0</strong>
+
+                    <p>Lagrede brukere</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             DATAKILDE OG VISNING
+        ========================================= -->
+
+        <section class="data-mode-section">
+
+            <h2>Datakilde og visning</h2>
+
+            <label for="data-mode">
+                Velg brukervisning
+            </label>
+
+            <select id="data-mode">
+
+                <option value="norwegian">
+                    Norsk demo – Øygarden
+                </option>
+
+                <option value="original">
+                    Originale API-data
+                </option>
+
+            </select>
+
+            <p id="demo-info">
+                Demoprosjekt med fiktive norske brukerdata.
+            </p>
+
+        </section>
+
+        <!-- ========================================
+             SØK OG FILTRERING
+        ========================================= -->
+
+        <section class="search-section">
+
+            <h2>Søk og filtrering</h2>
+
+            <label for="search-input">
+                Søk etter brukere
+            </label>
+
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Søk etter navn, e-post, firma eller sted..."
+                autocomplete="off"
+            >
+
+            <!-- Viser bare lagrede favoritter -->
+
+            <div class="favorite-filter">
+
+                <label for="favorites-only">
+
+                    <input
+                        type="checkbox"
+                        id="favorites-only"
+                    >
+
+                    ⭐ Vis bare favoritter
+
+                </label>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             BRUKEROVERSIKT
+        ========================================= -->
+
+        <section
+            class="users-section"
+            id="users-section"
+        >
+
+            <h2>Brukeroversikt</h2>
+
+            <p id="user-count" role="status">
+                Antall brukere: 0
+            </p>
+
+            <!-- Brukerkort genereres med JavaScript -->
+
+            <div id="user-list" class="user-grid"></div>
+
+        </section>
+
+        <!-- ========================================
+             INFORMASJON OM PROSJEKTET
+        ========================================= -->
+
+        <section class="about-section">
+
+            <h2>Om Øygarden Digital</h2>
+
+            <p>
+                Øygarden Digital er en demonstrasjonsapplikasjon
+                utviklet for å vise hvordan moderne webteknologi
+                kan brukes til administrasjon og informasjonsoversikt.
+            </p>
+
+            <div class="technology-list">
+
+                <span>JavaScript</span>
+                <span>Vite</span>
+                <span>Axios</span>
+                <span>REST API</span>
+                <span>ES6 Modules</span>
+                <span>LocalStorage</span>
+
+            </div>
+
+            <p class="demo-notice">
+                Brukeropplysningene er fiktive.
+                Applikasjonen er ikke en offisiell tjeneste
+                fra Øygarden kommune.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- ========================================
+         BUNNTEKST
+    ========================================= -->
+
+    <footer class="site-footer">
+
+        <h3>ØYGARDEN DIGITAL</h3>
+
+        <p>Digital administrasjon og informasjonsoversikt</p>
+
+        <p>© 2026 Øygarden Digital – Rafal</p>
+
+        <p>Vite • Axios • JSONPlaceholder API</p>
+
+        <p>
+            Selvstendig utviklings- og demoprosjekt.
+        </p>
+
+        <a class="back-to-top" href="#">
+            ↑ Til toppen
+        </a>
+
+    </footer>
+
+    <!-- Hovedmodulen for applikasjonen -->
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
